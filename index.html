@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local LLMs on AMD | Run Large Language Models Locally</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Local LLMs on AMD</h1>
+            <p>Run large language models locally on your AMD-powered device</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#models">Models</a></li>
+                <li><a href="#amd">AMD Support</a></li>
+                <li><a href="#demo">Demo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="home" class="hero">
+            <h2>Run Powerful AI Locally</h2>
+            <p>Experience the power of large language models without relying on cloud services. Your AMD device can handle these advanced AI models with impressive performance.</p>
+            <div class="cta-button">
+                <a href="#demo">Try It Now</a>
+            </div>
+        </section>
+
+        <section id="about" class="content-section">
+            <h2>What Are Local LLMs?</h2>
+            <p>Large Language Models (LLMs) are AI systems trained on vast amounts of text data to understand and generate human-like language. Running these models locally means:</p>
+            <ul>
+                <li><strong>Privacy</strong> - Your conversations stay private</li>
+                <li><strong>Speed</strong> - No internet connection required</li>
+                <li><strong>Customization</strong> - Tailor models to your specific needs</li>
+                <li><strong>Control</strong> - Complete ownership of your data</li>
+            </ul>
+        </section>
+
+        <section id="models" class="content-section">
+            <h2>Supported Models</h2>
+            <div class="model-grid">
+                <div class="model-card">
+                    <h3>GPT-NeoX</h3>
+                    <p>Open-source alternative to GPT models with similar capabilities</p>
+                </div>
+                <div class="model-card">
+                    <h3>Llama 2</h3>
+                    <p>Meta's open-source model available in various sizes</p>
+                </div>
+                <div class="model-card">
+                    <h3>Mistral</h3>
+                    <p>Efficient model with strong performance for various tasks</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="amd" class="content-section">
+            <h2>AMD Optimization</h2>
+            <p>Our implementation is specifically optimized to take advantage of AMD's hardware capabilities:</p>
+            <ul>
+                <li><strong>ROCm Support</strong> - Leverages AMD's Radeon Open Compute platform</li>
+                <li><strong>GPU Acceleration</strong> - Utilizes AMD GPU compute power efficiently</li>
+                <li><strong>Memory Optimization</strong> - Efficient use of VRAM on AMD cards</li>
+            </ul>
+        </section>
+
+        <section id="demo" class="content-section demo-section">
+            <h2>Demo Environment</h2>
+            <p>This is a showcase interface. In a real implementation, this would connect to your local LLM.</p>
+            <div class="demo-container">
+                <textarea id="prompt-input" placeholder="Enter your prompt here..."></textarea>
+                <button id="generate-btn">Generate Response</button>
+                <div id="response-output" class="response-output">
+                    <p>Your response will appear here...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Local LLMs on AMD. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
