@@ -1,69 +1,70 @@
-# Local LLMs on AMD
+# Local AI Website with LM Studio Integration
 
-A web interface demonstrating how large language models can be run locally on AMD-powered devices, leveraging AMD's GPU acceleration through ROCm support.
-
-## Project Overview
-
-This project showcases a responsive web interface for running Large Language Models (LLMs) locally on AMD hardware. It demonstrates the concept of local AI processing with privacy benefits and reduced dependency on cloud services.
-
-The implementation specifically focuses on AMD GPU optimization using the ROCm platform, making it possible to run powerful language models directly on your AMD-powered device.
+This repository demonstrates a proof-of-concept website that integrates with local language models using LM Studio. The application allows users to interact with powerful LLMs like Qwen3-Coder-30B-A3B directly on their AMD hardware without requiring internet connectivity.
 
 ## Features
 
-- **AMD Optimization**: Designed to leverage AMD GPU capabilities through ROCm support
-- **Privacy Focused**: All processing happens locally on your device
-- **Responsive Design**: Works well across different screen sizes
-- **Demo Interface**: Interactive demo showing how LLM interaction would work
-- **Modern UI**: Clean, professional design with smooth animations and transitions
+- **Local LLM Processing**: All AI processing happens locally on your machine
+- **AMD GPU Optimization**: Leverages ROCm platform for efficient computation
+- **Privacy Focused**: Your data never leaves your device
+- **Responsive UI**: Clean, modern interface for interacting with the models
+- **Easy Setup**: Simple installation and configuration process
 
-## Project Structure
+## Architecture
 
 ```
-.
-├── index.html          # Main HTML structure
-├── styles.css          # CSS styling and responsive design
-└── script.js           # JavaScript functionality
+[Web Browser] ↔ [Node.js API Server] ↔ [LM Studio with Qwen3-Coder-30B-A3B]
 ```
 
-## Technologies Used
+The frontend (HTML/CSS/JS) communicates with a Node.js backend server that acts as a proxy to LM Studio, which runs the actual language model.
 
-- **HTML5**: Semantic markup for content structure
-- **CSS3**: Styling with flexbox, gradients, animations, and responsive design
-- **JavaScript ES6**: Interactive elements and DOM manipulation
-- **ROCm Platform**: AMD's open-source software stack for GPU computing
+## Prerequisites
 
-## How It Works
+1. **LM Studio** installed and running with Qwen3-Coder-30B-A3B model
+2. **Node.js** (version 14 or higher) for the API server
+3. AMD GPU with ROCm support (for optimal performance)
 
-1. Users enter prompts in the demo interface
-2. The application simulates processing time (in a real implementation this would connect to an actual LLM)
-3. Sample responses are displayed based on the prompt entered
-4. Navigation allows users to explore different sections about local LLMs, supported models, and AMD optimization
+## Setup Instructions
 
-## Local Setup
+### 1. Backend Server Setup
+```bash
+cd backend
+npm install
+```
 
-To run this project locally:
+Create a `.env` file by copying the example:
+```bash
+cp .env.example .env
+# Edit .env to set your LM Studio endpoint if different from default
+```
 
-1. Clone or download the repository
-2. Open `index.html` in any modern web browser
-3. The page will work without any additional setup since it's a static HTML/CSS/JS implementation
+Start the server:
+```bash
+npm start
+```
 
-> Note: This is a frontend demonstration only. A real implementation would connect to actual local LLMs running on your AMD device using frameworks like llama.cpp or similar.
+### 2. Frontend Usage
+Open `index.html` in any modern web browser and enter prompts to interact with your local LLM.
 
-## Browser Compatibility
+## Security Considerations
 
-- Chrome 60+
-- Firefox 55+
-- Safari 10+
-- Edge 16+
+This repository is safe for public publishing because:
+
+1. All environment-specific configuration (like LM Studio endpoints) are excluded via `.gitignore`
+2. The `.env.example` file shows the structure without exposing real values
+3. No personal or sensitive data is included in the codebase
+4. Configuration files that contain actual paths/credentials will be ignored by git
 
 ## Contributing
 
-This project serves as a demonstration interface for the concept of running LLMs locally. For actual implementation, you would need to integrate with local LLM frameworks and AMD's ROCm platform.
+This project serves as a proof of concept for local LLM integration with AMD hardware. Feel free to fork and improve upon it!
 
 ## License
 
-MIT License - see LICENSE file for details
+MIT License - see LICENSE file for details.
 
-## Author
+## Acknowledgements
 
-Local LLMs on AMD Project Team
+- LM Studio for providing easy local LLM deployment
+- Qwen3-Coder-30B-A3B model by Tongyi Lab
+- ROCm platform for AMD GPU acceleration

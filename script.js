@@ -3,17 +3,8 @@ const promptInput = document.getElementById('prompt-input');
 const generateBtn = document.getElementById('generate-btn');
 const responseOutput = document.getElementById('response-output');
 
-// Sample responses for demonstration purposes
-const sampleResponses = [
-    "This is a demo response showing how local LLMs can process your prompts. In a real implementation, this would connect to an actual language model running on your AMD device.",
-    "The system is designed to leverage your AMD GPU for efficient processing of large language models. With proper optimization, you can achieve impressive performance even on mid-range hardware.",
-    "Local execution provides privacy benefits and eliminates reliance on internet connectivity. Your data never leaves your machine when using local LLMs.",
-    "AMD's ROCm platform enables seamless integration with popular open-source LLM frameworks like llama.cpp and transformers, making it easy to deploy models locally.",
-    "The implementation is optimized for AMD GPUs, taking advantage of their compute capabilities through efficient memory management and parallel processing."
-];
-
-// Function to generate a response
-function generateResponse() {
+// Function to generate a response by calling the backend API
+async function generateResponse() {
     const prompt = promptInput.value.trim();
     
     if (!prompt) {
@@ -24,12 +15,28 @@ function generateResponse() {
     // Show loading state
     responseOutput.innerHTML = '<p>Thinking...</p>';
     
-    // Simulate processing time
-    setTimeout(() => {
-        // Select a random sample response
-        const randomResponse = sampleResponses[Math.floor(Math.random() * sampleResponses.length)];
-        responseOutput.innerHTML = `<p><strong>Prompt:</strong> ${prompt}</p><p><strong>Response:</strong> ${randomResponse}</p>`;
-    }, 1500);
+    try {
+        // Call our backend API instead of using sample responses
+        const response = await fetch('http://localhost:8080/api/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ prompt: prompt })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        // Display the actual response from LM Studio
+        responseOutput.innerHTML = `<p><strong>Prompt:</strong> ${prompt}</p><p><strong>Response:</strong> ${data.response}</p>`;
+    } catch (error) {
+        console.error('Error generating response:', error);
+        responseOutput.innerHTML = `<p>Error: Failed to get response from LLM. Make sure LM Studio is running.</p><p>Error details: ${error.message}</p>`;
+    }
 }
 
 // Event listeners
