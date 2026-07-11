@@ -1,9 +1,10 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8080;
 const LM_STUDIO_URL = process.env.LM_STUDIO_URL || 'http://127.0.0.1:1234';
 
 // Middleware
@@ -93,9 +94,13 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-// Start the server
-app.listen(PORT, () => {
+// Serve static files from root directory (for frontend)
+app.use(express.static(path.join(__dirname, '..')));
+
+// Start the server - bind to all interfaces for better compatibility
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`LLM Proxy Server is running on http://localhost:${PORT}`);
+  console.log(`Server also accessible at http://127.0.0.1:${PORT}`);
 });
 
 module.exports = app;

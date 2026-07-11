@@ -17,7 +17,7 @@ async function generateResponse() {
     
     try {
         // Call our backend API instead of using sample responses
-        const response = await fetch('http://localhost:3000/api/chat', {
+        const response = await fetch('http://localhost:8080/api/chat', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

@@ -26,7 +26,7 @@ Before running this server, make sure you have:
 2. **Configure environment variables**:
    Create a `.env` file in the backend directory with the following content:
    ```
-   PORT=3000
+   PORT=8080
    LM_STUDIO_URL=http://127.0.0.1:1234
    ```
 
@@ -49,7 +49,7 @@ Before running this server, make sure you have:
 ## Usage with Frontend
 
 The frontend application (index.html) will make requests to this server at:
-- `http://localhost:3000/api/chat` for chat interactions
-- `http://localhost:3000/api/health` for health checks
+- `http://localhost:8080/api/chat` for chat interactions
+- `http://localhost:8080/api/health` for health checks
 
 Make sure both the backend and LM Studio are running before testing the full application.
